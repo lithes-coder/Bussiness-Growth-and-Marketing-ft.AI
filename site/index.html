@@ -1,1 +1,545 @@
-m�뇧r�^u�'���
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadPilot · Overview</title>
+  <meta name="description" content="LeadPilot scores every lead from 0 to 100 with a trained XGBoost model, shows the reasons from SHAP values, and drafts the follow-up. Try it in your browser.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25'%3E%3Cstop offset='0' stop-color='%23dfeaff'/%3E%3Cstop offset='0.6' stop-color='%238ab4ff'/%3E%3Cstop offset='1' stop-color='%232f52d8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='13' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=29">
+  <link rel="stylesheet" href="pages.css?v=4">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle the side menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="#/overview">
+        <span class="brand-orb" aria-hidden="true"></span>
+        LeadPilot
+      </a>
+      <div class="nav-tools">
+        <span class="model-pill">Demo model · AUC <b id="nav-auc">—</b></span>
+        <a class="nav-cta" href="https://github.com/lithes-coder/Bussiness-Growth-and-Marketing-ft.AI" target="_blank" rel="noreferrer">GitHub</a>
+        <button class="nav-toggle" id="motion-toggle" type="button" aria-pressed="false">Motion: on</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main menu">
+      <nav>
+        <p class="side-group">Start</p>
+        <a class="side-link" href="#/overview" data-route-link="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          <span>Overview</span>
+        </a>
+        <a class="side-link" href="#/discover" data-route-link="discover">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+          <span>Discover</span>
+        </a>
+
+        <p class="side-group">Sales</p>
+        <a class="side-link" href="#/leads" data-route-link="leads">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M17 8h4M19 6v4"/></svg>
+          <span>Intelligent Lead Management</span>
+        </a>
+        <a class="side-link" href="#/dashboard" data-route-link="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Business Analytics Dashboard</span>
+        </a>
+
+        <p class="side-group">Marketing</p>
+        <a class="side-link" href="#/meta-ads" data-route-link="meta-ads">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4l10 5V5L4 10z"/><path d="M14 8.5a4 4 0 010 7"/><path d="M4 14l1 5h3l-1-5"/></svg>
+          <span>AI Marketing Campaign Generator</span>
+        </a>
+        <a class="side-link" href="#/campaign" data-route-link="campaign">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3"/></svg>
+          <span>Campaign Brief</span>
+        </a>
+        <a class="side-link" href="#/social-planner" data-route-link="social-planner">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <span>Social Media Content Planner</span>
+        </a>
+        <a class="side-link" href="#/content" data-route-link="content">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5L8 21H3v-5L16 3z"/><path d="M13 6l5 5"/></svg>
+          <span>AI Content Marketing Assistant</span>
+        </a>
+        <a class="side-link" href="#/linkedin" data-route-link="linkedin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.5M12 17v-4a2 2 0 014 0v4"/></svg>
+          <span>LinkedIn Growth</span>
+        </a>
+
+        <p class="side-group">Learn</p>
+        <a class="side-link" href="#/quant-lab" data-route-link="quant-lab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-7 4 4 8-10"/><path d="M17 7h4v4"/></svg>
+          <span>Quant Lab</span>
+        </a>
+      </nav>
+      <div class="side-foot">
+        <p>Demo model · synthetic data</p>
+        <p>Nothing is published or sent.</p>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main id="content">
+      <div class="view" data-route="overview">
+        <section class="hero" id="overview" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="kicker"><span class="dot" aria-hidden="true"></span>Lead scoring for small teams in India</p>
+            <h1 id="hero-title" tabindex="-1">Know who to <em>call next.</em></h1>
+            <p class="lede">
+              Every lead gets a score from 0 to 100, the reasons behind it and a
+              ready follow-up. A trained XGBoost model runs in your browser.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#demo">Score a lead</a>
+              <a class="btn ghost" href="#model">See the model</a>
+            </div>
+            <div class="hero-stats" id="hero-stats" aria-live="polite"></div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="nucleus" id="nucleus">
+              <span class="nucleus-art" aria-hidden="true"></span>
+              <canvas id="scene" tabindex="0" aria-label="Crystal system. Drag to rotate, arrow keys to turn, double-click to reset."></canvas>
+
+              <div class="orbital" id="orbital" role="group" aria-label="Open a module">
+                <a class="sat" href="#/discover" data-sat="discover" data-shape="wireframe-icosahedron" data-title="Discover" data-hook="Pick a role, then pick what to plan." aria-label="Discover, opens the playbooks"><span class="sat-mark" aria-hidden="true"></span><span class="sat-name">Discover</span></a>
+                <a class="sat" href="#/leads" data-sat="leads" data-shape="tetrahedron" data-title="Intelligent Lead Management" data-hook="Who to call next, and why." aria-label="Lead Management, opens the lead queue"><span class="sat-mark" aria-hidden="true"></span><span class="sat-name">Lead Management</span></a>
+                <a class="sat" href="#/dashboard" data-sat="dashboard" data-shape="octahedron" data-title="Business Analytics Dashboard" data-hook="Your numbers, by source and campaign." aria-label="Analytics Dashboard, opens your numbers"><span class="sat-mark" aria-hidden="true"></span><span class="sat-name">Analytics Dashboard</span></a>
+                <a class="sat" href="#/meta-ads" data-sat="meta-ads" data-shape="cone" data-title="AI Marketing Campaign Generator" data-hook="Plan a Meta campaign in six tabs." aria-label="Meta Ads Planner, opens the campaign generator"><span class="sat-mark" aria-hidden="true"></span><span class="sat-name">Meta Ads Planner</span></a>
+                <a class="sat" href="#/campaign" data-sat="campaign" data-shape="slab" data-title="Campaign Brief" data-hook="One brief across channels, with a Meta link." aria-label="Campaign Brief, opens the one-page brief"><span class="sat-mark" aria-hidden="true"></span><span class="sat-name">Campaign Brief</span></a>
+                <a class="sat" href="#/social-planner" data-sat="social-planner" data-shape="torus" data-title="Social Media Content Planner" data-hook="A 30-day calendar, exported as CSV." aria-label="Social Planner, opens the 30-day calendar"><span class="sat-mark" aria-hidden="true"></span><span class="sat-name">Social Planner</span></a>
+                <a class="sat" href="#/content" data-sat="content" data-shape="dodecahedron" data-title="AI Content Marketing Assistant" data-hook="Captions, hashtags, and reel ideas." aria-label="Content Assistant, opens the caption drafts"><span class="sat-mark" aria-hidden="true"></span><span class="sat-name">Content Assistant</span></a>
+                <a class="sat" href="#/linkedin" data-sat="linkedin" data-shape="capsule" data-title="LinkedIn Growth" data-hook="A five-post plan for the week." aria-label="LinkedIn Growth, opens the weekly plan"><span class="sat-mark" aria-hidden="true"></span><span class="sat-name">LinkedIn Growth</span></a>
+                <a class="sat" href="#/quant-lab" data-sat="quant-lab" data-shape="torus-knot" data-title="Quant Lab" data-hook="Risk and sizing. Education only." aria-label="Quant Lab, opens the risk calculator"><span class="sat-mark" aria-hidden="true"></span><span class="sat-name">Quant Lab</span></a>
+              </div>
+
+              <div class="nucleus-fog" id="hook-fog" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="hook-line" id="hook-line" aria-hidden="true"></div>
+
+              <div class="hook glass" id="hook-panel" role="status" aria-live="polite" aria-hidden="true">
+                <p class="hook-label" id="hook-label"></p>
+                <p class="hook-text" id="hook-text"></p>
+                <div class="hook-actions">
+                  <button class="btn ghost hook-open" id="hook-open" type="button">Open</button>
+                  <button class="hook-close" id="hook-close" type="button">Close</button>
+                </div>
+              </div>
+
+              <p class="globe-hint" data-hidden="false">Drag to rotate · Scroll to zoom · Arrow keys turn · Double-click to reset</p>
+            </div>
+
+            <aside class="stage glass" id="stage" aria-label="Live model output">
+              <p class="stage-label">Live model output</p>
+              <div class="stage-score">
+                <strong id="stage-score">0</strong>
+                <span id="stage-band" class="chip">—</span>
+              </div>
+              <p id="stage-name">Loading model…</p>
+              <p class="stage-note">Same model as the demo below.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="demo" id="demo">
+          <div class="section-head">
+            <p class="eyebrow">01 — Try it</p>
+            <h2>Change a field. The score moves.</h2>
+            <p class="section-lede">Pick a real lead or build one. The model scores it as you type.</p>
+          </div>
+
+          <div class="demo-grid">
+            <form class="panel glass form" id="lead-form" autocomplete="off">
+              <label class="field">
+                <span>Start from a real lead</span>
+                <select id="lead-pick">
+                  <option value="">— build my own lead —</option>
+                </select>
+              </label>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Source</span>
+                  <select id="source"></select>
+                </label>
+                <label class="field">
+                  <span>Status</span>
+                  <select id="status"></select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Name <output id="name-out" class="muted"></output></span>
+                <input id="name" type="text" maxlength="100" value="Riya Kapoor">
+              </label>
+
+              <label class="field">
+                <span>Company size <output id="size-out">50</output> staff</span>
+                <input id="size" type="range" min="1" max="500" value="50">
+              </label>
+
+              <label class="field">
+                <span>Days since contact <output id="days-out">3</output></span>
+                <input id="days" type="range" min="0" max="90" value="3">
+              </label>
+
+              <label class="field">
+                <span>Touchpoints <output id="touch-out">2</output></span>
+                <input id="touch" type="range" min="0" max="12" value="2">
+              </label>
+
+              <div class="toggles">
+                <label class="toggle">
+                  <input id="pricing" type="checkbox">
+                  <span>Asked about pricing</span>
+                </label>
+                <label class="toggle">
+                  <input id="budget" type="checkbox">
+                  <span>Mentioned a budget</span>
+                </label>
+              </div>
+
+              <div class="presets" id="presets">
+                <button type="button" class="preset" data-preset="hot">Hot referral</button>
+                <button type="button" class="preset" data-preset="warm">Warm WhatsApp</button>
+                <button type="button" class="preset" data-preset="cold">Cold call</button>
+              </div>
+            </form>
+
+            <div class="panel glass result" id="result">
+              <div class="result-top">
+                <div class="gauge">
+                  <svg viewBox="0 0 120 120" role="img" aria-labelledby="gauge-title">
+                    <title id="gauge-title">Win likelihood gauge</title>
+                    <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+                    <circle class="gauge-fill" id="gauge-fill" cx="60" cy="60" r="52"></circle>
+                  </svg>
+                  <div class="gauge-text">
+                    <strong id="result-score">0</strong>
+                    <span>out of 100</span>
+                  </div>
+                </div>
+                <div class="result-meta">
+                  <span class="chip" id="result-band">—</span>
+                  <h3 id="result-name">Riya Kapoor</h3>
+                  <p class="verdict" id="verdict">—</p>
+                </div>
+              </div>
+
+              <ol class="stage-track" id="stage-track" aria-label="Pipeline stage">
+                <li data-stage="new"><span>New</span></li>
+                <li data-stage="contacted"><span>Contacted</span></li>
+                <li data-stage="interested"><span>Interested</span></li>
+                <li data-stage="closed"><span>Closed</span></li>
+              </ol>
+
+              <div class="reason-chips" id="reason-chips"></div>
+
+              <figure class="lift">
+                <figcaption>What moves the score</figcaption>
+                <ul id="lift-chart"></ul>
+              </figure>
+
+              <div class="draft">
+                <div class="draft-head">
+                  <p class="panel-label">Draft follow-up</p>
+                  <div class="tabs" id="channel-tabs" role="tablist" aria-label="Draft channel">
+                    <button type="button" role="tab" aria-selected="true" data-channel="whatsapp">WhatsApp</button>
+                    <button type="button" role="tab" aria-selected="false" data-channel="email">Email</button>
+                  </div>
+                </div>
+                <p class="draft-text" id="draft-text"></p>
+                <div class="draft-foot">
+                  <button type="button" class="btn tiny" id="copy-draft">Copy text</button>
+                  <span class="muted small" id="copy-state" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="leads" id="leads">
+          <div class="section-head">
+            <p class="eyebrow">02 — The call list</p>
+            <h2>25 demo leads, scored by the model</h2>
+            <p class="section-lede">Tap a card to load that lead into the demo.</p>
+          </div>
+          <div class="lead-kpis glass" id="lead-kpis"></div>
+          <div class="lead-list" id="lead-list"></div>
+        </section>
+
+        <section class="pipeline" id="pipeline">
+          <div class="section-head">
+            <p class="eyebrow">03 — The loop</p>
+            <h2>Five steps, one screen</h2>
+            <p class="section-lede">No setup. This is the whole product.</p>
+          </div>
+          <ol class="steps">
+            <li class="reveal">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Add the lead</h3>
+                <p>Eight fields, one form.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Get a score</h3>
+                <p>The model turns the fields into a win likelihood and sorts the list.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Read two reasons</h3>
+                <p>SHAP values become sentences you can act on.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num">04</span>
+              <div>
+                <h3>Send the follow-up</h3>
+                <p>A WhatsApp or email draft from nine templates. Edit it, then send.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num">05</span>
+              <div>
+                <h3>Close and retrain</h3>
+                <p>Mark won or lost. At five closed leads the model retrains.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="model" id="model">
+          <div class="section-head">
+            <p class="eyebrow">04 — Model card</p>
+            <h2>Small data, clear reasons</h2>
+            <p class="section-lede">Gradient-boosted trees on ten features. No API keys, no cloud bill.</p>
+          </div>
+
+          <dl class="metrics glass" id="metrics"></dl>
+
+          <div class="model-grid">
+            <figure class="chart glass">
+              <figcaption>Predicted score of every training lead <span class="muted" id="chart-note"></span></figcaption>
+              <div class="histogram" id="histogram"></div>
+              <div class="axis"><span>0</span><span>50</span><span>100</span></div>
+            </figure>
+            <figure class="chart glass">
+              <figcaption>Win rate by source in the training data</figcaption>
+              <ul class="source-bars" id="source-bars"></ul>
+            </figure>
+          </div>
+        </section>
+
+        <section class="run" id="run">
+          <div class="run-copy">
+            <p class="eyebrow">05 — Run it</p>
+            <h2>Offline, in four commands</h2>
+            <p>Python 3.10 or newer. No keys, no network calls.</p>
+            <p class="muted small">
+              The 3D scene and the model load from local files. No third-party requests.
+            </p>
+          </div>
+          <pre class="code"><code>python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python scripts/train.py
+python scripts/seed_demo.py
+streamlit run app.py</code></pre>
+        </section>
+      </div>
+
+      <section class="view route-page" data-route="discover" hidden>
+        <p class="eyebrow">Start</p>
+        <h1 tabindex="-1">Discover</h1>
+        <p class="lede">Pick a role, then pick what to plan. The role sets the order of the playbooks and the words they use.</p>
+        <span class="chip planned">Planned</span>
+        <div class="panel glass route-card">
+          <h2>What is not built</h2>
+          <ul>
+            <li>Role filter for Marketer, Founder, Sales, Agency, Coach, Real estate, D2C and Analyst.</li>
+            <li>Filter rail for purpose, channel and budget.</li>
+            <li>Playbook cards with a time estimate and a "recommended for your role" pill.</li>
+          </ul>
+          <p class="muted small">Status: planned. No filter engine is wired in this demo.</p>
+          <a class="btn ghost" href="#/overview">Back to overview</a>
+        </div>
+      </section>
+
+      <section class="view route-page" data-route="leads" hidden>
+        <p class="eyebrow">Sales</p>
+        <h1 tabindex="-1">Intelligent Lead Management</h1>
+        <p class="lede">The lead queue: hot, warm and cold lanes, a score with reasons, the next action and the follow-up draft.</p>
+        <span class="chip planned">Planned</span>
+        <div class="panel glass route-card">
+          <h2>What works today</h2>
+          <ul>
+            <li>The live lead scoring demo runs on the overview page. It uses the same XGBoost model and SHAP reasons.</li>
+            <li>Pipeline stages, next best step and the WhatsApp or email draft are live there.</li>
+            <li>A queue with saved leads and a follow-up log is not built.</li>
+          </ul>
+          <p class="muted small">Status: partial. Scoring is live, the saved queue is planned.</p>
+          <a class="btn primary" href="#/overview">Open the lead demo</a>
+        </div>
+      </section>
+
+      <section class="view route-page" data-route="dashboard" hidden>
+        <p class="eyebrow">Sales</p>
+        <h1 tabindex="-1">Business Analytics Dashboard</h1>
+        <p class="lede">Seven stats, five charts and one insight sentence above each chart, with a source line under it.</p>
+        <span class="chip planned">Planned</span>
+        <div class="panel glass route-card">
+          <h2>What is not built</h2>
+          <ul>
+            <li>Date filter with a sticky control on mobile.</li>
+            <li>Lead source, win rate and pipeline charts from the database.</li>
+            <li>CSV export for the current date range.</li>
+          </ul>
+          <p class="muted small">Status: planned. The model card on the overview page shows the held-out metrics only.</p>
+          <a class="btn ghost" href="#/overview">See the model card</a>
+        </div>
+      </section>
+
+      <section class="view route-page" data-route="meta-ads" hidden>
+        <p class="eyebrow">Marketing</p>
+        <h1 tabindex="-1">AI Marketing Campaign Generator</h1>
+        <p class="lede">A Meta ads plan: budget split, audience, copy within the character limits, timing and a review checklist.</p>
+        <span class="chip planned">Planned</span>
+        <div class="panel glass route-card">
+          <h2>What is not built</h2>
+          <ul>
+            <li>Plan strength gauge and a CTR range with labeled low and high ends.</li>
+            <li>Budget table with Indian digit grouping and cost per lead range.</li>
+            <li>Copy limits, timing windows and the pre-flight checklist.</li>
+          </ul>
+          <p class="muted small">Status: planned. Outputs will be labeled rules-based estimates, not guarantees.</p>
+          <a class="btn ghost" href="#/overview">Back to overview</a>
+        </div>
+      </section>
+
+      <section class="view route-page" data-route="campaign" hidden>
+        <p class="eyebrow">Marketing</p>
+        <h1 tabindex="-1">Campaign Brief</h1>
+        <p class="lede">Turn a goal, a budget and a date into a channel mix, a timeline and a one-page brief.</p>
+        <span class="chip planned">Planned</span>
+        <div class="panel glass route-card">
+          <h2>What is not built</h2>
+          <ul>
+            <li>Stacked channel mix bar with text labels.</li>
+            <li>Four timeline cards from kickoff to review.</li>
+            <li>A read-only brief card and a plain text download.</li>
+          </ul>
+          <p class="muted small">Status: planned. No brief is generated in this demo.</p>
+          <a class="btn ghost" href="#/overview">Back to overview</a>
+        </div>
+      </section>
+
+      <section class="view route-page" data-route="social-planner" hidden>
+        <p class="eyebrow">Marketing</p>
+        <h1 tabindex="-1">Social Media Content Planner</h1>
+        <p class="lede">A 30 or 31 day calendar with post types, festival notes and a preview sheet.</p>
+        <span class="chip planned">Planned</span>
+        <div class="panel glass route-card">
+          <h2>What is not built</h2>
+          <ul>
+            <li>Calendar grid with arrow key movement and Enter to preview.</li>
+            <li>Post rotation rules and festival relocation.</li>
+            <li>CSV download of the month plan.</li>
+          </ul>
+          <p class="muted small">Status: planned. Nothing is published or scheduled.</p>
+          <a class="btn ghost" href="#/overview">Back to overview</a>
+        </div>
+      </section>
+
+      <section class="view route-page" data-route="content" hidden>
+        <p class="eyebrow">Marketing</p>
+        <h1 tabindex="-1">AI Content Marketing Assistant</h1>
+        <p class="lede">Captions, hashtags and reel scripts, with a character meter that says how far over the limit you are.</p>
+        <span class="chip planned">Planned</span>
+        <div class="panel glass route-card">
+          <h2>What is not built</h2>
+          <ul>
+            <li>Caption cards with a live character meter.</li>
+            <li>Hashtag chips with a count between 8 and 12.</li>
+            <li>Reel accordions with a beat-by-beat outline.</li>
+          </ul>
+          <p class="muted small">Status: planned. The copy is a draft, never a published post.</p>
+          <a class="btn ghost" href="#/overview">Back to overview</a>
+        </div>
+      </section>
+
+      <section class="view route-page" data-route="linkedin" hidden>
+        <p class="eyebrow">Marketing</p>
+        <h1 tabindex="-1">LinkedIn Growth</h1>
+        <p class="lede">Five posts, rotating formats, and a profile completeness gauge that shows what to fix next.</p>
+        <span class="chip planned">Planned</span>
+        <div class="panel glass route-card">
+          <h2>What is not built</h2>
+          <ul>
+            <li>Five plan rows with a format rotation.</li>
+            <li>Completeness gauge at 120 pixels.</li>
+            <li>Draft posts with a manual send warning.</li>
+          </ul>
+          <p class="muted small">Status: planned. No post is sent.</p>
+          <a class="btn ghost" href="#/overview">Back to overview</a>
+        </div>
+      </section>
+
+      <section class="view route-page" data-route="quant-lab" hidden>
+        <p class="eyebrow">Learn</p>
+        <h1 tabindex="-1">Quant Lab</h1>
+        <p class="lede">Education only. Volatility, drawdown, value at risk and position sizing, with a visible formula.</p>
+        <span class="chip planned">Educational only</span>
+        <div class="panel glass route-card">
+          <h2>What is not built</h2>
+          <ul>
+            <li>Price chart with drawdown shading.</li>
+            <li>Formula block in a monospace card.</li>
+            <li>A Calculate button that shows the working, not a prediction.</li>
+          </ul>
+          <p class="muted small">Status: planned. No investment predictions are made or shown.</p>
+          <a class="btn ghost" href="#/overview">Back to overview</a>
+        </div>
+      </section>
+
+      <section class="contact glass" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Lithesh S</h2>
+          <p class="muted">Sri Sairam Institute of Technology</p>
+        </div>
+        <a class="btn primary" href="https://www.linkedin.com/in/lithesh-s-613348327/" target="_blank" rel="noreferrer">
+          Connect on LinkedIn
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-brand">
+      <span class="brand-orb" aria-hidden="true"></span>
+      <strong>LeadPilot</strong>
+      <p>Python, XGBoost, SHAP and Streamlit.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/lithes-coder/Bussiness-Growth-and-Marketing-ft.AI" target="_blank" rel="noreferrer">Source on GitHub</a>
+      <a href="#/overview">Overview</a>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js?v=38"></script>
+</body>
+</html>
